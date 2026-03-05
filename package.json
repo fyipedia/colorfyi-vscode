@@ -1,0 +1,132 @@
+{
+  "name": "colorfyi",
+  "displayName": "ColorFYI — Color Info, Contrast & Palettes",
+  "description": "Inline color previews, WCAG contrast checks, 7 color space conversions, Tailwind shade palettes, and color blindness simulation.",
+  "version": "0.1.0",
+  "publisher": "fyipedia",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fyipedia/colorfyi-vscode"
+  },
+  "homepage": "https://colorfyi.com/developers/",
+  "bugs": {
+    "url": "https://github.com/fyipedia/colorfyi-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "color",
+    "hex",
+    "rgb",
+    "hsl",
+    "contrast",
+    "wcag",
+    "tailwind",
+    "palette",
+    "color blindness",
+    "accessibility"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "colorfyi.colorInfo",
+        "title": "ColorFYI: Color Info"
+      },
+      {
+        "command": "colorfyi.contrastCheck",
+        "title": "ColorFYI: Contrast Check"
+      },
+      {
+        "command": "colorfyi.generatePalette",
+        "title": "ColorFYI: Generate Tailwind Palette"
+      },
+      {
+        "command": "colorfyi.harmonies",
+        "title": "ColorFYI: Color Harmonies"
+      },
+      {
+        "command": "colorfyi.simulateBlindness",
+        "title": "ColorFYI: Simulate Color Blindness"
+      },
+      {
+        "command": "colorfyi.pickColor",
+        "title": "ColorFYI: Pick Color from Cursor"
+      }
+    ],
+    "configuration": {
+      "title": "ColorFYI",
+      "properties": {
+        "colorfyi.enableDecorations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline color swatches next to hex color codes."
+        },
+        "colorfyi.enableHover": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show color info on hover over hex codes."
+        },
+        "colorfyi.languages": {
+          "type": "array",
+          "default": [
+            "css",
+            "scss",
+            "less",
+            "html",
+            "javascript",
+            "typescript",
+            "javascriptreact",
+            "typescriptreact",
+            "python",
+            "json",
+            "jsonc",
+            "yaml",
+            "toml",
+            "markdown",
+            "vue",
+            "svelte",
+            "astro",
+            "php",
+            "ruby",
+            "rust",
+            "go",
+            "java",
+            "kotlin",
+            "swift",
+            "dart",
+            "xml"
+          ],
+          "description": "Languages to activate color decorations and hover."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --sourcemap",
+    "watch": "npm run build -- --watch",
+    "lint": "eslint src/",
+    "package": "npm run build -- --minify && vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "@fyipedia/colorfyi": "^0.1.0"
+  }
+}
