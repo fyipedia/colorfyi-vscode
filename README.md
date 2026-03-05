@@ -1,6 +1,24 @@
 # ColorFYI for VS Code
 
-Inline color previews, WCAG contrast checks, 7 color space conversions, Tailwind shade palettes, and color blindness simulation — powered by [colorfyi](https://colorfyi.com/).
+[![VS Marketplace](https://img.shields.io/visual-studio-marketplace/v/fyipedia.colorfyi-vscode)](https://marketplace.visualstudio.com/items?itemName=fyipedia.colorfyi-vscode)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
+Inline color previews, WCAG contrast checks, 7 color space conversions, Tailwind shade palettes, and color blindness simulation -- powered by [ColorFYI](https://colorfyi.com/). See color information without leaving your editor.
+
+> **Try the interactive tools online at [colorfyi.com](https://colorfyi.com/)** -- [color converter](https://colorfyi.com/tools/converter/), [contrast checker](https://colorfyi.com/tools/contrast-checker/), [palette generator](https://colorfyi.com/tools/palette-generator/), [shade generator](https://colorfyi.com/tools/shade-generator/), [color blindness simulator](https://colorfyi.com/tools/color-blindness-simulator/), and [gradient generator](https://colorfyi.com/tools/gradient-generator/).
+
+## Table of Contents
+
+- [Features](#features)
+  - [Inline Color Swatches](#inline-color-swatches)
+  - [Rich Hover Info](#rich-hover-info)
+  - [Commands](#commands)
+- [Supported Languages](#supported-languages)
+- [Settings](#settings)
+- [Learn More About Color](#learn-more-about-color)
+- [Ecosystem](#ecosystem)
+- [Links](#links)
+- [License](#license)
 
 ## Features
 
@@ -12,9 +30,9 @@ Color swatches appear next to hex color codes in your code. Supports `#RGB`, `#R
 
 Hover over any hex color to see:
 
-- All 7 color space values (RGB, HSL, HSV, CMYK, Lab, OKLCH)
-- WCAG contrast ratio vs white and black
-- Quick links to palette, harmonies, and blindness commands
+- **7 color space values** -- RGB, HSL, HSV, CMYK, CIE Lab, OKLCH, with copy-ready CSS values
+- **WCAG contrast ratio** -- Against both white and black backgrounds, with AA/AAA pass/fail
+- **Quick actions** -- Jump to palette generation, harmony exploration, and color blindness simulation commands
 
 ### Commands
 
@@ -22,42 +40,55 @@ Open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`) and type "ColorFYI":
 
 | Command | Description |
 |---------|-------------|
-| **ColorFYI: Color Info** | Full color details in a webview panel |
-| **ColorFYI: Contrast Check** | WCAG contrast between two colors |
-| **ColorFYI: Generate Tailwind Palette** | Tailwind-style shade palette (50–950) with CSS vars and config |
-| **ColorFYI: Color Harmonies** | Complementary, analogous, triadic, split-complementary, tetradic |
-| **ColorFYI: Simulate Color Blindness** | Protanopia, deuteranopia, tritanopia, achromatopsia |
-| **ColorFYI: Pick Color from Cursor** | Get color at cursor and insert in any format |
+| **ColorFYI: Color Info** | Full color details in a webview panel with all 7 color spaces, warmth classification, and text color recommendation |
+| **ColorFYI: Contrast Check** | WCAG 2.1 contrast ratio between two colors with AA/AAA compliance for normal text (4.5:1), large text (3:1), and enhanced (7:1) |
+| **ColorFYI: Generate Tailwind Palette** | Tailwind-style shade palette (50-950) with CSS custom properties and Tailwind config ready to paste |
+| **ColorFYI: Color Harmonies** | Five harmony types: complementary, analogous, triadic, split-complementary, tetradic -- based on color wheel theory |
+| **ColorFYI: Simulate Color Blindness** | Preview how colors appear under protanopia (red-blind), deuteranopia (green-blind), tritanopia (blue-blind), and achromatopsia |
+| **ColorFYI: Pick Color from Cursor** | Get the color at cursor position and insert in any format (hex, rgb, hsl, oklch) |
 
-### Supported Languages
+## Supported Languages
 
-CSS, SCSS, HTML, JavaScript, TypeScript, React, Vue, Svelte, Python, JSON, YAML, TOML, Markdown, PHP, Ruby, Rust, Go, Java, Kotlin, Swift, Dart, and more. Configurable via settings.
+CSS, SCSS, Less, HTML, JavaScript, TypeScript, React (JSX/TSX), Vue, Svelte, Python, JSON, YAML, TOML, Markdown, PHP, Ruby, Rust, Go, Java, Kotlin, Swift, Dart, C, C++, C#, and more. Configurable via settings.
 
 ## Settings
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `colorfyi.enableDecorations` | `true` | Show inline color swatches |
-| `colorfyi.enableHover` | `true` | Show color info on hover |
-| `colorfyi.languages` | 26 languages | Languages to activate features |
+| `colorfyi.enableDecorations` | `true` | Show inline color swatches next to hex codes |
+| `colorfyi.enableHover` | `true` | Show color info panel on hover |
+| `colorfyi.languages` | 26 languages | Languages to activate color features in |
+
+## Learn More About Color
+
+- **Tools**: [Color Converter](https://colorfyi.com/tools/converter/) · [Contrast Checker](https://colorfyi.com/tools/contrast-checker/) · [Palette Generator](https://colorfyi.com/tools/palette-generator/) · [Shade Generator](https://colorfyi.com/tools/shade-generator/) · [Blindness Simulator](https://colorfyi.com/tools/color-blindness-simulator/) · [Gradient Generator](https://colorfyi.com/tools/gradient-generator/)
+- **Color Systems**: [CSS Named Colors](https://colorfyi.com/color/named/?source=css) · [Pantone Colors](https://colorfyi.com/collections/pantone/) · [Tailwind Colors](https://colorfyi.com/collections/tailwind-css/) · [RAL Colors](https://colorfyi.com/collections/ral-classic/)
+- **Brand Colors**: [544 Brand Palettes](https://colorfyi.com/brands/) · [Google](https://colorfyi.com/brands/google/) · [Apple](https://colorfyi.com/brands/apple/) · [Meta](https://colorfyi.com/brands/meta/)
+- **Guides**: [Color Theory Glossary](https://colorfyi.com/glossary/) · [Blog](https://colorfyi.com/blog/)
+- **API**: [REST API Docs](https://colorfyi.com/developers/) · [OpenAPI Spec](https://colorfyi.com/api/openapi.json)
 
 ## Ecosystem
 
-| Package | Description |
-|---------|-------------|
-| [colorfyi](https://pypi.org/project/colorfyi/) | Python package — pip install colorfyi |
-| [@fyipedia/colorfyi](https://www.npmjs.com/package/@fyipedia/colorfyi) | npm package — npm i @fyipedia/colorfyi |
-| [ColorFYI MCP](https://pypi.org/project/colorfyi/) | MCP server for Claude — pip install "colorfyi[mcp]" |
-| [colorfyi.com](https://colorfyi.com/) | Interactive web app |
-| [colorfyi.com/developers/](https://colorfyi.com/developers/) | API documentation |
+ColorFYI is available across multiple platforms:
+
+| Platform | Install | Link |
+|----------|---------|------|
+| **PyPI** | `pip install colorfyi` | [PyPI](https://pypi.org/project/colorfyi/) |
+| **npm** | `npm install @fyipedia/colorfyi` | [npm](https://www.npmjs.com/package/@fyipedia/colorfyi) |
+| **Homebrew** | `brew tap fyipedia/tap && brew install fyipedia` | [Tap](https://github.com/fyipedia/homebrew-tap) |
+| **MCP** | `pip install "colorfyi[mcp]"` | [MCP Server](https://pypi.org/project/colorfyi/#mcp-server-claude-cursor-windsurf) |
+| **VS Code** | `ext install fyipedia.colorfyi-vscode` | [Marketplace](https://marketplace.visualstudio.com/items?itemName=fyipedia.colorfyi-vscode) |
+
+Part of the [FYIPedia](https://fyipedia.com) open-source developer tools ecosystem -- color, emoji, symbol, Unicode, font, distance, time, name, unit, and holiday tools for developers.
 
 ## Links
 
-- [Web App](https://colorfyi.com/) — Interactive color converter
-- [PyPI](https://pypi.org/project/colorfyi/) — Python package
-- [npm](https://www.npmjs.com/package/@fyipedia/colorfyi) — JavaScript/TypeScript package
-- [GitHub](https://github.com/fyipedia/colorfyi-vscode) — Extension source code
-- [Issues](https://github.com/fyipedia/colorfyi-vscode/issues) — Report bugs
+- [ColorFYI Web App](https://colorfyi.com/) -- Interactive color reference with 16.7M hex colors
+- [REST API Documentation](https://colorfyi.com/developers/) -- Free JSON API, no auth required
+- [PyPI Package](https://pypi.org/project/colorfyi/) -- Python library with CLI and MCP server
+- [npm Package](https://www.npmjs.com/package/@fyipedia/colorfyi) -- TypeScript library, zero dependencies
+- [GitHub](https://github.com/fyipedia/colorfyi-vscode) -- Extension source code
+- [Issues](https://github.com/fyipedia/colorfyi-vscode/issues) -- Report bugs or request features
 
 ## License
 
