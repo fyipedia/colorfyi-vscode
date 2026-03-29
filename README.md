@@ -99,6 +99,17 @@ Part of the [FYIPedia](https://fyipedia.com) open-source developer tools ecosyst
 - [GitHub](https://github.com/fyipedia/colorfyi-vscode) -- Extension source code
 - [Issues](https://github.com/fyipedia/colorfyi-vscode/issues) -- Report bugs or request features
 
+## Embed Widget
+
+Embed [ColorFYI](https://colorfyi.com) widgets on any website with [colorfyi-embed](https://widget.colorfyi.com):
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/colorfyi-embed@1/dist/embed.min.js"></script>
+<div data-colorfyi="entity" data-slug="example"></div>
+```
+
+Zero dependencies · Shadow DOM · 4 themes (light/dark/sepia/auto) · [Widget docs](https://widget.colorfyi.com)
+
 ## License
 
 MIT
